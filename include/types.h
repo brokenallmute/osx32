@@ -31,6 +31,4 @@ typedef int bool;
 #define HEAP_START      0x100000
 #define HEAP_SIZE       0x400000
 
-#define PAGE_SIZE       4096
-
 #endif

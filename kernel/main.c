@@ -6,16 +6,22 @@
 #include "ata.h"
 #include "fat32.h"
 #include "shell.h"
+#include "paging.h"
 
 static struct fat32_fs filesystem;
 static struct shell_state shell;
 
 void kernel_main(void) {
     vga_init();
+
     vga_set_color(VGA_WHITE, VGA_BLUE);
     vga_printf("OS32 Kernel v1.0\n");
     vga_set_color(VGA_LIGHT_GREY, VGA_BLACK);
     
+    vga_printf("Initializing Paging... ");
+    paging_init();
+    vga_printf("OK\n");
+
     vga_printf("Initializing IDT... ");
     idt_init();
     vga_printf("OK\n");
@@ -29,7 +35,7 @@ void kernel_main(void) {
     vga_printf("OK\n");
     
     vga_printf("Scanning disks...\n");
-    ata_init();
+    // ata_init(); Don`t work :(
     
     enable_interrupts();
     

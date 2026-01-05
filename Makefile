@@ -11,7 +11,8 @@ LDFLAGS = -m elf_i386 -T kernel/linker.ld --oformat binary -nostdlib
 
 BOOT_SRCS = $(wildcard boot/*.asm)
 KERNEL_C_SRCS = $(wildcard kernel/*.c) $(wildcard drivers/*.c) \
-                $(wildcard fs/*.c) $(wildcard shell/*.c) $(wildcard lib/*.c)
+                $(wildcard fs/*.c) $(wildcard shell/*.c) $(wildcard lib/*.c) \
+				$(wildcard mm/*.c)
 KERNEL_ASM_SRCS = $(wildcard kernel/*.asm)
 
 KERNEL_C_OBJS = $(KERNEL_C_SRCS:.c=.o)
